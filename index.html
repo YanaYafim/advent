@@ -116,6 +116,11 @@ h1 .name{
 .art{position:relative; z-index:2; aspect-ratio:864/920; max-width:100%}
 .art img{display:block; width:100%; height:100%; max-width:100%}
 .art svg{position:absolute; inset:0; width:100%; height:100%}
+/* телефон: фасад почти во всю ширину экрана, соседние дома лишь выглядывают по краям */
+@media (max-width:600px){
+  .stage{padding-left:0; padding-right:0; margin-top:-6vw}
+  .art{width:136vw; max-width:none; margin-left:-18vw}
+}
 .ground{position:absolute; left:0; z-index:1; pointer-events:none; display:block}
 /* соседние дома улицы — за главным домом и за сугробом */
 #street{position:absolute; inset:0; z-index:0; pointer-events:none}
