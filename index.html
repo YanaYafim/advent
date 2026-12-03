@@ -818,9 +818,31 @@ let lastFocus = null;
 const ORNAMENT = `<svg class="ornament" viewBox="0 0 58 12" aria-hidden="true"><path d="M0 6h18M40 6h18" stroke="#b89a62" stroke-width="1"/><path d="M29 0l2.2 3.8L35 6l-3.8 2.2L29 12l-2.2-3.8L23 6l3.8-2.2z" fill="#b89a62"/></svg>`;
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+/* ============================================================
+   СТАТИСТИКА (GoatCounter). Счётчик подключается только в версии
+   для сайта (build_site.py); здесь просто отправляем события, если он есть
+   ============================================================ */
+function track(path, title){
+  if(PREVIEW_ALL) return;
+  try{
+    const gc = window.goatcounter;
+    if(gc && gc.count) gc.count({path, title: title || path, event: true});
+  }catch(e){}
+}
+document.addEventListener("click", e=>{
+  const a = e.target.closest && e.target.closest("a[href^='http']");
+  if(!a) return;
+  let host = ""; try{ host = new URL(a.href).hostname.replace(/^www\./, ""); }catch(_){}
+  const where = modal.hidden ? (pageEl.hidden ? "главная" : "магазины") : ("окно " + (modal.dataset.day || "?"));
+  const label = (a.textContent || "").replace(/\s+/g, " ").trim() || host;
+  const name = "Нажали: " + label + " (" + where + ")";
+  track(name, name);
+}, true);
+
 function openDay(d){
   lastFocus = document.activeElement;
-  if(d > today){ showLocked(d); return; }
+  if(d > today){ track("zakryto-" + d, "Закрытое окно " + d); showLocked(d); return; }
+  track("okno-" + d, "Окно " + d);
   const g = els.get(d);
   g.classList.remove("blooming"); void g.getBBox(); g.classList.add("blooming");
   if(!opened.has(d)){ opened.add(d); saveOpened(opened); }
@@ -1009,12 +1031,14 @@ function showCard(d){
       ${c.extra === "ornaments" ? extraBlock(c) : ""}`, c.decor);
   const btn = modal.querySelector(".copy");
   if(btn) btn.addEventListener("click", ()=>{
+    track("kopirovat-slovo-" + d, "Скопировали кодовое слово (окно " + d + ")");
     const word = btn.dataset.copy;
     const done = ()=>{ btn.textContent = "Скопировано"; setTimeout(()=>btn.textContent = "Скопировать слово", 1800); };
     try{
       navigator.clipboard.writeText(word).then(done, ()=>selectWord(btn));
     }catch(e){ selectWord(btn); }
   });
+  modal.dataset.day = d;
   present(d, c.decor);
 }
 function selectWord(btn){
@@ -1313,5 +1337,6 @@ let gt; window.addEventListener("resize", ()=>{ clearTimeout(gt); gt=setTimeout(
 document.getElementById("art").querySelector("img").addEventListener("load", layout);
 if(document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
 </script>
+<script data-goatcounter="https://wieczorki.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
