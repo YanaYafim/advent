@@ -520,6 +520,8 @@ const MOVIES_PAGE = {
        text:"В маленьком городке в сочельник начинается снежная буря, и истории нескольких друзей переплетаются за одну волшебную ночь."},
       {name:"Рождество с бывшим", orig:"A Merry Little Ex-Mas", year:2025, icon:"ball", pal:["#b5534a","#4f1d18"], mood:"совсем свежая",
        text:"Бывшие муж и жена, расставшиеся по-дружески, решают в последний раз встретить Рождество всей семьёй в старом доме. Что может пойти не так?"},
+      {name:"Замёрзшая из Майами", orig:"New in Town", year:2009, icon:"snow", pal:["#4f86a8","#173a52"], mood:"с Рене Зеллвегер",
+       text:"Деловую женщину из солнечного Майами отправляют в крошечный заснеженный городок в Миннесоте. Мороз, местные чудаки и симпатичный вдовец."},
       {name:"Замок к Рождеству", orig:"A Castle for Christmas", year:2021, icon:"castle", pal:["#4a6d5a","#18291f"], mood:"Шотландия и камины",
        text:"Известная писательница из Нью-Йорка едет в Шотландию и решает купить замок, где когда-то жили её предки. Вот только хозяин замка совсем не рад."},
       {name:"Принц на Рождество", orig:"A Christmas Prince", year:2017, icon:"crown", pal:["#2b4f8a","#0f2147"], mood:"лёгкая сказка",
@@ -539,7 +541,9 @@ const MOVIES_PAGE = {
       {name:"Эльф", orig:"Elf", year:2003, icon:"cane", pal:["#3f8a5a","#163a24"], mood:"смешно всем поколениям",
        text:"Бадди вырос среди эльфов на Северном полюсе и однажды узнаёт, что он человек. Он отправляется в Нью-Йорк искать настоящего отца."},
       {name:"Полярный экспресс", orig:"The Polar Express", year:2004, icon:"train", pal:["#2f4f7a","#101f38"], mood:"мультфильм, настоящее волшебство",
-       text:"В рождественскую ночь к дому мальчика, который перестал верить в чудеса, подъезжает поезд. Он едет на Северный полюс."}
+       text:"В рождественскую ночь к дому мальчика, который перестал верить в чудеса, подъезжает поезд. Он едет на Северный полюс."},
+      {name:"Щелкунчик и четыре королевства", orig:"The Nutcracker and the Four Realms", year:2018, icon:"star", pal:["#6a4a9e","#22163f"], mood:"сказка от Disney",
+       text:"В рождественский вечер Клара ищет ключ от маминой шкатулки и попадает в волшебный мир четырёх королевств, которым грозит опасность."}
     ]}
   ]
 };
@@ -574,7 +578,7 @@ const POSTERS = {"Love Actually":"love-actually","The Holiday":"holiday","Last C
   "While You Were Sleeping":"while-you-were-sleeping","Serendipity":"serendipity","Bridget Jones's Diary":"bridget","Just Friends":"just-friends",
   "Four Christmases":"four-christmases","The Family Stone":"family-stone","Happiest Season":"happiest-season","Let It Snow":"let-it-snow",
   "A Merry Little Ex-Mas":"ex-mas","A Castle for Christmas":"castle","A Christmas Prince":"christmas-prince","The Princess Switch":"princess-switch",
-  "Silver Skates":"silver-skates","Klaus":"klaus","The Grinch":"grinch","The Christmas Chronicles":"christmas-chronicles","Elf":"elf","The Polar Express":"polar-express"};
+  "Silver Skates":"silver-skates","Klaus":"klaus","The Grinch":"grinch","The Christmas Chronicles":"christmas-chronicles","Elf":"elf","The Polar Express":"polar-express","New in Town":"new-in-town","The Nutcracker and the Four Realms":"nutcracker"};
 function movieHTML(f, bw){
   const key = POSTERS[f.orig];
   const poster = key
