@@ -328,6 +328,9 @@ body.page-open{overflow:hidden}
 .poster svg{width:46%; height:auto; margin-top:-14%; fill:none; stroke:#ecd08e; stroke-width:1.1; stroke-linecap:round; stroke-linejoin:round;
   filter:drop-shadow(0 0 6px rgba(236,208,142,.35))}
 .poster-year{position:absolute; left:0; right:0; bottom:12%; text-align:center; font-size:clamp(.72rem,2.6vw,.85rem); letter-spacing:.18em; color:#f3e2b5}
+.poster.photo{background:#1c2c55}
+.poster.photo::before{display:none}
+.poster.photo img{display:block; width:100%; height:100%; object-fit:cover}
 .film.bw .poster svg{stroke:#eee6d2; filter:drop-shadow(0 0 6px rgba(255,255,255,.25))}
 .film.bw .poster::before{border-color:rgba(255,255,255,.4)}
 .film-info{min-width:0; padding-top:4px}
@@ -566,15 +569,25 @@ const MOVIE_ICONS = {
   cane:`<path d="M9 21V8.5a3.5 3.5 0 0 1 7 0v1.2"/><path d="M9 12.5l2.4-1.4M9 16.5l2.4-1.4M9 9.2l2-2.3M13.2 5.2l1.4 2.6"/>`,
   train:`<rect x="5.5" y="4" width="13" height="12.5" rx="2.5"/><path d="M5.5 10h13"/><path d="M8.5 7h7"/><circle cx="9" cy="13.4" r=".9" fill="currentColor"/><circle cx="15" cy="13.4" r=".9" fill="currentColor"/><path d="M8 16.5L6 20.5M16 16.5l2 4M7 19h10"/>`
 };
+/* постеры лежат в posters/, имя файла по оригинальному названию */
+const POSTERS = {"Love Actually":"love-actually","The Holiday":"holiday","Last Christmas":"last-christmas","Love Hard":"love-hard",
+  "While You Were Sleeping":"while-you-were-sleeping","Serendipity":"serendipity","Bridget Jones's Diary":"bridget","Just Friends":"just-friends",
+  "Four Christmases":"four-christmases","The Family Stone":"family-stone","Happiest Season":"happiest-season","Let It Snow":"let-it-snow",
+  "A Merry Little Ex-Mas":"ex-mas","A Castle for Christmas":"castle","A Christmas Prince":"christmas-prince","The Princess Switch":"princess-switch",
+  "Silver Skates":"silver-skates","Klaus":"klaus","The Grinch":"grinch","The Christmas Chronicles":"christmas-chronicles","Elf":"elf","The Polar Express":"polar-express"};
 function movieHTML(f, bw){
-  return `<article class="film${bw ? " bw" : ""}">
-    <div class="poster" style="--p1:${f.pal[0]};--p2:${f.pal[1]}" aria-hidden="true">
+  const key = POSTERS[f.orig];
+  const poster = key
+    ? `<div class="poster photo"><img src="posters/${key}.webp" alt="Постер фильма «${f.name}»" loading="lazy" width="300" height="450"></div>`
+    : `<div class="poster" style="--p1:${f.pal[0]};--p2:${f.pal[1]}" aria-hidden="true">
       <svg viewBox="0 0 24 24">${MOVIE_ICONS[f.icon] || ""}</svg>
       <span class="poster-year">${f.year}</span>
-    </div>
+    </div>`;
+  return `<article class="film${bw ? " bw" : ""}">
+    ${poster}
     <div class="film-info">
       <h2>${f.name}</h2>
-      ${f.orig ? `<p class="film-orig">${f.orig}</p>` : ""}
+      ${f.orig ? `<p class="film-orig">${f.orig} · ${f.year}</p>` : ""}
       <p class="film-mood">${f.mood}</p>
       <p class="film-text">${f.text}</p>
     </div>
