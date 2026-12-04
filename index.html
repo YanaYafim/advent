@@ -313,6 +313,27 @@ body.page-open{overflow:hidden}
 .shop-photo img,.shop-photo .ph{display:block; width:100%; aspect-ratio:4/3; object-fit:cover}
 .shop-photo .ph{display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.35rem; background:linear-gradient(160deg,#eef2f8,#e2e9f3); color:#9aa8c0; font-size:.66rem; letter-spacing:.12em; text-transform:uppercase}
 .shop-photo .ph svg{width:24px; height:24px}
+/* окошко 5: фильмы. Афиша нарисована кодом: цвет фильма, золотой рисунок, год */
+.page-body.films{gap:34px}
+.film-group{display:grid; gap:16px}
+.film-group-title{margin:0; text-align:center; font-weight:400; font-style:italic; font-size:clamp(1.35rem,5.4vw,1.7rem); color:var(--gold-deep)}
+.film-group-title::after{content:""; display:block; width:46px; height:1px; margin:.6rem auto 0; background:#c9a052}
+.film-group-note{margin:-6px 0 2px; text-align:center; font-size:.9rem; color:var(--navy-soft)}
+.film{display:grid; grid-template-columns:clamp(96px,28vw,140px) 1fr; gap:clamp(14px,4vw,22px); align-items:start;
+  background:var(--paper); border-radius:10px; padding:14px; box-shadow:0 10px 28px rgba(28,44,85,.12)}
+.poster{position:relative; aspect-ratio:2/3; border-radius:6px; overflow:hidden; display:flex; align-items:center; justify-content:center;
+  background:radial-gradient(90% 60% at 50% 30%, rgba(255,255,255,.22), rgba(255,255,255,0) 70%), linear-gradient(170deg,var(--p1),var(--p2));
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.12), 0 6px 14px rgba(28,44,85,.22)}
+.poster::before{content:""; position:absolute; inset:6px; border:1px solid rgba(230,196,124,.55); border-radius:3px}
+.poster svg{width:46%; height:auto; margin-top:-14%; fill:none; stroke:#ecd08e; stroke-width:1.1; stroke-linecap:round; stroke-linejoin:round;
+  filter:drop-shadow(0 0 6px rgba(236,208,142,.35))}
+.poster-year{position:absolute; left:0; right:0; bottom:12%; text-align:center; font-size:clamp(.72rem,2.6vw,.85rem); letter-spacing:.18em; color:#f3e2b5}
+.film.bw .poster svg{stroke:#eee6d2; filter:drop-shadow(0 0 6px rgba(255,255,255,.25))}
+.film.bw .poster::before{border-color:rgba(255,255,255,.4)}
+.film-info{min-width:0; padding-top:4px}
+.film h2{margin:0; font-weight:500; font-size:clamp(1.15rem,4.6vw,1.4rem); line-height:1.2; color:var(--navy); text-wrap:balance}
+.film-mood{margin:.3rem 0 0; font-style:italic; font-size:.9rem; color:var(--gold-deep)}
+.film-text{margin:.6rem 0 0; font-size:.93rem; line-height:1.62; color:#33456b}
 .page-end{text-align:center; padding-top:8px}
 .page-end .cta{margin-top:0; border:0; font:inherit; font-size:.8rem; cursor:pointer}
 
@@ -453,12 +474,86 @@ const DAYS = {
 
   /* окошко 4 открывается не карточкой, а отдельной страницей (см. SHOPS ниже) */
   4:{page:"shops", title:"Мои любимые магазины Варшавы"},
+  /* окошко 5 тоже отдельная страница (см. MOVIES_PAGE ниже) */
+  5:{page:"movies", title:"Рождественские фильмы про любовь"},
   24:{title:"Главный подарок",
      text:["Двадцать четыре окна позади, и последнее самое щедрое: 20% на любой мастер-класс.",
            "Скидка действует до конца января, так что можно подарить её себе уже после праздников."],
      promoLabel:"Промокод", promo:"ДЕКАБРЬ20",
      cta:{label:"Выбрать мастер-класс", href:"https://instagram.com/wieczorki.waw"}}
 };
+/* ============================================================
+   ОКОШКО 5: ФИЛЬМЫ — отдельная страница
+   pal — цвета афиши (верх, низ), icon — рисунок на афише (MOVIE_ICONS)
+   ============================================================ */
+const MOVIES_PAGE = {
+  intro:"Плед, какао, гирлянда и хороший фильм. Собрала самые тёплые рождественские романтические комедии: от новых до чёрно-белой классики.",
+  groups:[
+    {title:"Для уютного вечера", films:[
+      {name:"Реальная любовь", year:2003, icon:"heart", pal:["#b8323f","#5e1420"], mood:"главный фильм декабря",
+       text:"Десяток историй любви в предрождественском Лондоне, которые в финале сплетаются в одну. Смешно, трогательно и каждый год как в первый раз."},
+      {name:"Отпуск по обмену", year:2006, icon:"house", pal:["#3f6f8f","#16324a"], mood:"когда хочется сбежать от всего",
+       text:"Две женщины с разбитыми сердцами меняются домами на праздники: солнечный Лос-Анджелес на заснеженный английский коттедж. И обе находят там больше, чем искали."},
+      {name:"Пока ты спал", year:1995, icon:"ticket", pal:["#c08a3e","#5a3a14"], mood:"самая нежная",
+       text:"Одинокая кассирша чикагского метро спасает незнакомца, и его семья по ошибке принимает её за невесту. А влюбляется она совсем не в него."},
+      {name:"Просто друзья", year:2005, icon:"snow", pal:["#5b7fb5","#1f3563"], mood:"посмеяться от души",
+       text:"Бывший застенчивый толстяк, а теперь успешный красавец, на Рождество застревает в родном городке и пытается наконец признаться школьной подруге."},
+      {name:"Четыре Рождества", year:2008, icon:"gift", pal:["#2f7a5b","#103626"], mood:"для тех, у кого большая семья",
+       text:"Пара, которая каждый год сбегает от родственников, вынуждена за один день объехать все четыре семейных праздника. Узнаётся слишком многое."},
+      {name:"Самый счастливый сезон", year:2020, icon:"candle", pal:["#8c5a9e","#3a1d48"], mood:"тёплая и современная",
+       text:"Эбби едет на Рождество к семье своей девушки и только в дороге узнаёт, что родители ничего не знают об их отношениях."}
+    ]},
+    {title:"Сказка про принцесс", films:[
+      {name:"Принц на Рождество", year:2017, icon:"crown", pal:["#2b4f8a","#0f2147"], mood:"лёгкая сказка",
+       text:"Молодая журналистка под видом учительницы пробирается в королевский дворец, чтобы раскопать сенсацию о наследнике престола."},
+      {name:"На месте принцессы", year:"2018 и 2020", icon:"cake", pal:["#c06f8e","#5c2440"], mood:"два фильма подряд",
+       text:"Скромная кондитерша из Чикаго и герцогиня, похожая на неё как две капли воды, меняются местами прямо перед Рождеством. Есть продолжение!"}
+    ]},
+    {title:"Чёрно-белая классика", note:"Для тех, кто любит атмосферу старого кино", bw:true, films:[
+      {name:"Магазинчик за углом", year:1940, icon:"envelope", pal:["#6b6b6b","#232323"], mood:"по нему потом сняли «Вам письмо»",
+       text:"Два продавца в будапештском магазинчике терпеть не могут друг друга и не знают, что давно влюблены друг в друга по переписке."},
+      {name:"Это случилось на Пятой авеню", year:1947, icon:"key", pal:["#7a7a7a","#262626"], mood:"очень добрая",
+       text:"Обаятельный бродяга каждую зиму тайком живёт в пустом нью-йоркском особняке миллионера. Но в этом году в доме становится многолюдно."},
+      {name:"Квартира", year:1960, icon:"door", pal:["#5f5f5f","#1d1d1d"], mood:"с ноткой грусти",
+       text:"Скромный клерк одалживает начальникам ключ от своей квартиры ради повышения. Всё меняется, когда он влюбляется в девушку из лифта."}
+    ]}
+  ]
+};
+const MOVIE_ICONS = {
+  heart:`<path d="M12 20s-7.5-4.6-7.5-10A4.2 4.2 0 0 1 12 7.6 4.2 4.2 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/>`,
+  house:`<path d="M4 11.5L12 5l8 6.5"/><path d="M6 10v10h12V10"/><path d="M10 20v-5h4v5"/><path d="M15.5 6.5V4.5h2v3.6"/>`,
+  ticket:`<path d="M4 7h16v3a2 2 0 0 0 0 4v3H4v-3a2 2 0 0 0 0-4z"/><path d="M14 7v10" stroke-dasharray="1.4 1.6"/>`,
+  snow:`<path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9"/><path d="M10 4.6l2 1.6 2-1.6M10 19.4l2-1.6 2 1.6"/>`,
+  gift:`<path d="M4.5 10h15v10h-15z"/><path d="M3.5 7h17v3h-17z"/><path d="M12 7v13"/><path d="M12 7c-1.5-3-5-3-4.6-.9C7.7 7 12 7 12 7zM12 7c1.5-3 5-3 4.6-.9C16.3 7 12 7 12 7z"/>`,
+  candle:`<path d="M9.5 10.5h5V21h-5z"/><path d="M12 3.2c1.7 1.8 1.7 3.5 0 5-1.7-1.5-1.7-3.2 0-5z"/><path d="M12 8.2v2.3"/>`,
+  crown:`<path d="M4 17l-1-9 5 4 4-6 4 6 5-4-1 9z"/><path d="M4.5 20h15"/>`,
+  cake:`<path d="M5 13h14v7H5z"/><path d="M5 16c2 1.3 3.5 1.3 4.7 0s2.5-1.3 4.6 0 3.2 1.3 4.7 0"/><path d="M8 13v-3M12 13v-3M16 13v-3"/><path d="M8 7.5c.6.6.6 1.2 0 1.8M12 7.5c.6.6.6 1.2 0 1.8M16 7.5c.6.6.6 1.2 0 1.8"/>`,
+  envelope:`<path d="M3.5 6.5h17v11h-17z"/><path d="M3.5 6.5L12 13l8.5-6.5"/><path d="M12 15.2c-.9-.9-2.2-.3-2.2.8 0 1.2 2.2 2.4 2.2 2.4s2.2-1.2 2.2-2.4c0-1.1-1.3-1.7-2.2-.8z" transform="translate(4.5 -5) scale(.75)"/>`,
+  key:`<circle cx="8" cy="12" r="3.6"/><path d="M11.6 12H20M17 12v3M19.5 12v2.2"/>`,
+  door:`<path d="M6 21V4h12v17"/><path d="M4 21h16"/><circle cx="15" cy="13" r=".9" fill="currentColor"/><path d="M9 7h6v4H9z"/>`
+};
+function movieHTML(f, bw){
+  return `<article class="film${bw ? " bw" : ""}">
+    <div class="poster" style="--p1:${f.pal[0]};--p2:${f.pal[1]}" aria-hidden="true">
+      <svg viewBox="0 0 24 24">${MOVIE_ICONS[f.icon] || ""}</svg>
+      <span class="poster-year">${f.year}</span>
+    </div>
+    <div class="film-info">
+      <h2>${f.name}</h2>
+      <p class="film-mood">${f.mood}</p>
+      <p class="film-text">${f.text}</p>
+    </div>
+  </article>`;
+}
+function moviesBody(){
+  return MOVIES_PAGE.groups.map(g=>`
+    <section class="film-group">
+      <h3 class="film-group-title">${g.title}</h3>
+      ${g.note ? `<p class="film-group-note">${g.note}</p>` : ""}
+      ${g.films.map(f=>movieHTML(f, g.bw)).join("")}
+    </section>`).join("");
+}
+
 /* ============================================================
    ОКОШКО 4: МАГАЗИНЫ — отдельная страница
    map — ссылка «На карте»; где ссылки нет, кнопка не показывается
@@ -908,11 +1003,11 @@ function showPage(d){
       <button class="back" type="button">${ICON_BACK}К календарю</button>
       <p class="page-day">${d} декабря</p>
       <h1 class="page-title">${c.title}</h1>
-      <p class="page-intro">${SHOPS_PAGE.intro}</p>
+      <p class="page-intro">${c.page === "movies" ? MOVIES_PAGE.intro : SHOPS_PAGE.intro}</p>
       <svg class="page-snow" aria-hidden="true"></svg>
     </header>
-    <div class="page-body">
-      ${SHOPS_PAGE.shops.map(shopHTML).join("")}
+    <div class="page-body${c.page === "movies" ? " films" : ""}">
+      ${c.page === "movies" ? moviesBody() : SHOPS_PAGE.shops.map(shopHTML).join("")}
       <div class="page-end"><button class="cta back2" type="button">Вернуться к календарю</button></div>
     </div>`;
   pageEl.setAttribute("aria-label", c.title);
